@@ -9,10 +9,12 @@ public class SOEnemy : ScriptableObject
     [Header("Attributes")]
     [SerializeField] private float health = 100;
     [SerializeField] private float speed = 3;
+    [SerializeField] private float damageDealt = 25;
 
     //Getters
 
     public string EnemyName => enemyName;
     public float Health => health;
     public float Speed => speed;
+    public float DamageDealt => damageDealt;
 }

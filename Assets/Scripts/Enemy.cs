@@ -26,6 +26,10 @@ public class Enemy : MonoBehaviour, IDamageable
 
     void Update()
     {
+        if (mainBase  != null)
+        {
+            DistanceCheck();
+        }
     }
     private void HealthCheck()
     {
@@ -38,10 +42,29 @@ public class Enemy : MonoBehaviour, IDamageable
         }
     }
    
-
     public void Damaging(float damage)
     {
         health -= damage;
         HealthCheck();
+    }
+
+
+    //The enemy will attack from behind the Base.
+    private void Attack()
+    {
+        if (mainBase.TryGetComponent<IDamageable>(out IDamageable canDamage)) {
+            Debug.Log("The enemy is attacking");
+                canDamage.Damaging(enemy.DamageDealt);
+                Destroy(gameObject);
+        }
+    }
+    private void DistanceCheck()
+    {
+        float dist = Vector3.Distance(transform.position, mainBase.position);
+        if (dist <= 10)
+        {
+            Attack();
+        }
+       
     }
 }
